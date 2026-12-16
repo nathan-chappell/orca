@@ -46,6 +46,7 @@ If an agent's CLI is installed outside `PATH`, expand its row in **Settings → 
 | Kiro               | Auto-setup, status, session history, structured chat                                                                                                                                                                                                    | [Kiro](https://kiro.dev/docs/cli/)                                                                |
 | Charm Crush        | Auto-setup, status                                                                                                                                                                                                                                      | [Charm](https://github.com/charmbracelet/crush)                                                   |
 | Auggie             | Auto-setup, structured chat                                                                                                                                                                                                                             | [Augment](https://docs.augmentcode.com/cli/overview)                                              |
+| Pax                | [Setup](#pax), structured chat with Pax 0.81.0 or later                                                                                                                                                                                                 | [Pydantic](https://pydantic.dev/docs/ai/pax/)                                                     |
 | Autohand           | Auto-setup                                                                                                                                                                                                                                              | [Autohand](https://github.com/autohandai/code-cli)                                                |
 | Cline              | Auto-setup                                                                                                                                                                                                                                              | [Cline](https://docs.cline.bot/cline-cli/overview)                                                |
 | CodeBuddy          | Auto-setup, hooks, status, session history; `npm install -g @tencent-ai/codebuddy-code`                                                                                                                                                                 | [CodeBuddy](https://www.codebuddy.ai/cli)                                                         |
@@ -68,6 +69,21 @@ If an agent's CLI is installed outside `PATH`, expand its row in **Settings → 
 | Hermes             | Auto-setup, structured chat                                                                                                                                                                                                                             | [Nous](https://hermes-agent.nousresearch.com/docs/)                                               |
 | OpenClaw           | Auto-setup                                                                                                                                                                                                                                              | [OpenClaw](https://github.com/openclaw/openclaw)                                                  |
 | Trae               | Auto-setup via `traecli` (TRAE CN CLI)                                                                                                                                                                                                                  | [Trae](https://www.trae.ai/)                                                                      |
+
+## Pax
+
+Install with `uv tool install pydantic-ai-pax` on the execution host. Sign in with
+`pydantic-ai-pax --login`. Orca looks for the full executable name because `pax`
+can also be the system archive utility.
+
+Terminal tabs launch the interactive CLI. Structured chats use `pydantic-ai-pax acp`.
+Pax 0.81.0 cannot reload ACP conversations or connect MCP servers supplied by Orca.
+
+Bots need a compatible command override. Stock Pax 0.81.0 ignores standing instructions
+sent over ACP. To avoid silently dropping a bot's rules, Orca requires the server to
+advertise `agentCapabilities._meta["orca.instructions"] = true` and passes the text
+in `session/new` under `_meta["orca.instructions"]`. Configure a trusted adapter in
+**Settings → Agents → Pax → Command** on each host that runs those bots.
 
 ## ZCode: pick a CLI that ships the TUI
 

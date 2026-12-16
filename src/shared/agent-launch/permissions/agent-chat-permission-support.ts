@@ -47,6 +47,7 @@ export const NATIVE_CHAT_AGENTS = [
   'hermes',
   'goose',
   'aug',
+  'pax',
   'kilo',
   'mimo-code',
   'gemini',
@@ -85,6 +86,7 @@ const AGENT_CHAT_PERMISSION_MODES_BY_AGENT: Record<
   hermes: EDIT_ACCEPTING_CHAT_PERMISSION_MODES,
   // Auggie asks none unless its own tool permissions say so, as in its terminal.
   aug: null,
+  pax: ACP_CHAT_PERMISSION_MODES,
   kilo: ACP_CHAT_PERMISSION_MODES,
   'mimo-code': ACP_CHAT_PERMISSION_MODES,
   gemini: ACP_CHAT_PERMISSION_MODES,

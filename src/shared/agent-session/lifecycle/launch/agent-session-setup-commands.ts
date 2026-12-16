@@ -76,6 +76,11 @@ export const AGENT_SESSION_SETUP_COMMANDS = [
       'curl -fsSL https://github.com/aaif-goose/goose/releases/download/stable/download_cli.sh | bash',
     windowsInstallScript: 'https://raw.githubusercontent.com/aaif-goose/goose/main/download_cli.ps1'
   },
+  {
+    agent: 'pax',
+    loginCommand: ['pydantic-ai-pax', '--login'],
+    installCommand: 'uv tool install pydantic-ai-pax'
+  },
   // `--json` takes the pasted sign-in response instead of the browser's localhost callback.
   {
     agent: 'aug',
