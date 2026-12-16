@@ -343,6 +343,8 @@ const TUI_AGENT_CONFIG_SOURCE: Record<TuiAgent, TuiAgentConfigSource> = {
   devin: { detectCmd: 'devin', promptInjectionMode: 'argv', argvPromptSeparator: '--' },
   // prettier-ignore
   jcode: { detectCmd: 'jcode', launchCmd: 'jcode', expectedProcess: 'jcode', promptInjectionMode: 'stdin-after-start', suppressOscColorQueryReplies: true },
+  // Bare `pax` can be the system archiver and positional prompts start a one-shot run.
+  pax: { detectCmd: 'pydantic-ai-pax', promptInjectionMode: 'stdin-after-start' },
   // Bare `reasonix` opens its interactive TUI; `-p`/`run` are headless one-shots.
   // prettier-ignore
   reasonix: { detectCmd: 'reasonix', promptInjectionMode: 'stdin-after-start' }

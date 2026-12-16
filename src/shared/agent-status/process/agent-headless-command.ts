@@ -1,5 +1,6 @@
 import { isCodebuddyNonInteractiveCommand } from './codebuddy-headless-command'
 import { isQoderHeadlessCommand } from './qoder-headless-command'
+import { isPaxNonInteractiveCommand } from './pax-non-interactive-command'
 import { isAnteHeadlessOneShotCommand } from './ante-headless-command'
 import { isDshNonInteractiveCommand } from './dsh-launch-command'
 import { isMuseHeadlessOneShotCommand } from './muse-headless-command'
@@ -24,6 +25,7 @@ const HEADLESS_ONE_SHOT_MATCHERS: Partial<
   'prime-agent': isPrimeAgentHeadlessOneShotCommand,
   'minimax-code': isMiniMaxCodeNonInteractiveCommand,
   ante: isAnteHeadlessOneShotCommand,
+  pax: isPaxNonInteractiveCommand,
   muse: isMuseHeadlessOneShotCommand,
   zcode: isZCodeHeadlessOneShotCommand,
   dsh: isDshNonInteractiveCommand,

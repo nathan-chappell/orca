@@ -155,6 +155,13 @@ export function secondaryAgentCatalogEntries(): AgentCatalogEntry[] {
       homepageUrl: 'https://github.com/1jehuang/jcode'
     },
     {
+      id: 'pax',
+      label: translate('auto.lib.agent.catalog.pax_label', 'Pax'),
+      cmd: 'pydantic-ai-pax',
+      searchAliases: ['pydantic'],
+      homepageUrl: 'https://pydantic.dev/docs/ai/pax/'
+    },
+    {
       id: 'reasonix',
       label: translate('auto.lib.agent.catalog.reasonix_label', 'Reasonix'),
       cmd: 'reasonix',

@@ -4,6 +4,8 @@ import { recognizeAgentProcessFromCommandLine } from './agent-process-recognitio
 // Process tables flatten argv, so inline source and script arguments appear as bare tokens.
 it.each([
   ['python3 /Users/me/.local/share/uv/tools/kimi-cli/bin/kimi -m kimi-k2', 'kimi'],
+  ['python3 /Users/me/.local/bin/pydantic-ai-pax --agent my_app:planner', 'pax'],
+  ['/bin/pax -r', null],
   ['sh -c cd /work/codex && make', null],
   ['node server.js --root /Users/me/src/claude', null],
   ['pwsh -NoProfile -ExecutionPolicy Bypass -File C:\\bin\\claude.ps1', 'claude'],
@@ -17,6 +19,9 @@ it.each([
 // Headless flags belong to the agent's own argv, never to the interpreter options before its entrypoint.
 it.each([
   ['sh -p /usr/local/bin/claude', 'claude'],
+  ['python3 /usr/local/bin/pydantic-ai-pax acp', null],
+  ['pydantic-ai-pax.exe --model test "explain this"', null],
+  ['pydantic-ai-pax --prompt=hello', null],
   ['bash -o json /usr/local/bin/qodercli', 'qoder'],
   ['node -- /usr/local/lib/node_modules/@anthropic-ai/claude-code/cli.js --print hi', null],
   ['sh -- /usr/local/bin/claude -p hi', null],
